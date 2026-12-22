@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Three lines of text, each in a speaker's colour -->
+  <rect width="32" height="32" fill="#2f6fab"/>
+  <rect x="7" y="9" width="18" height="3" fill="#ffffff"/>
+  <rect x="7" y="15" width="12" height="3" fill="#f2b38f"/>
+  <rect x="7" y="21" width="15" height="3" fill="#bfe3c8"/>
+</svg>

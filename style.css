@@ -1,0 +1,418 @@
+/* Dark only, square corners, no shadows or gradients; the only rules are over the features.
+   The speaker colours are the app's dark-theme ones (packages/app/src/app.css). */
+:root {
+  --bg: #0a0a0a;
+  --fg: #fafafa;
+  --text: #d4d4d4;
+  --muted: #8a8a8a;
+  --rule: #262626;
+  --panel: #121212;
+  --accent: #7bafd4;
+  --alice: #7bafd4;
+  --hare: #e3915f;
+  color-scheme: dark;
+}
+
+/* Archivo for the page, Literata for the quoted book text: both SIL Open Font License
+   (fonts/OFL-*.txt), Latin only, served from this site. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(fonts/Archivo.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/Literata.woff2) format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font: 300 16px/1.65 Archivo, system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+dt,
+summary,
+.brand,
+figcaption b {
+  color: var(--fg);
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
+  max-width: 18ch;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+figure {
+  margin: 0;
+}
+
+cite {
+  font-style: italic;
+}
+
+.wrap {
+  width: min(1320px, 100% - 2 * clamp(1.25rem, 4vw, 3.75rem));
+  margin-inline: auto;
+}
+
+section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.9rem;
+}
+
+.note {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* Heading on the left, the rest on the right */
+@media (min-width: 900px) {
+  .split {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+  }
+}
+
+/* Header */
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.4rem;
+}
+
+.top ul {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.top a {
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Hero */
+
+.hero {
+  padding-top: clamp(3rem, 8vw, 6.5rem);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  max-width: 40rem;
+}
+
+.shot img,
+.gallery img,
+.demo video {
+  border: 1px solid var(--rule);
+}
+
+/* The scene: lines marked by speaker, as the app marks them */
+
+.scene p {
+  max-width: 40rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  font-size: 0.9rem;
+}
+
+.legend li::before {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  background: var(--muted);
+}
+
+.legend .alice::before {
+  background: var(--alice);
+}
+
+.legend .hare::before {
+  background: var(--hare);
+}
+
+.page {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  margin-top: 2rem;
+}
+
+.page blockquote {
+  margin: 0;
+  font: 400 1.15rem/1.8 Literata, Georgia, serif;
+  color: var(--fg);
+}
+
+.page blockquote p {
+  max-width: none;
+  margin: 0 0 0.8em;
+}
+
+.line {
+  padding: 0.05em 0.1em;
+  border-bottom: 2px solid;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.line.alice {
+  border-color: var(--alice);
+  background: color-mix(in srgb, var(--alice) 16%, transparent);
+}
+
+.line.hare {
+  border-color: var(--hare);
+  background: color-mix(in srgb, var(--hare) 16%, transparent);
+}
+
+/* Demo */
+
+/* As wide as the screenshot in the hero */
+.demo video {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  background: var(--panel);
+}
+
+/* Features: one item per row under a rule, the name on the left and the text on the right,
+   in the same columns as the sections split that way */
+
+.list {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .list > div {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+  }
+}
+
+.list > div {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.25rem;
+}
+
+.list dt {
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+
+.list dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+/* Screenshots: a strip that scrolls sideways by touch, scroll bar, Shift+wheel or arrow keys.
+   Every shot has the same height, so the phones are narrower than the computers. */
+
+.slides {
+  --h: min(440px, 56vw);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 max(clamp(1.25rem, 4vw, 3.75rem), (100vw - 1320px) / 2) 1.25rem;
+  scroll-padding-inline: max(clamp(1.25rem, 4vw, 3.75rem), (100vw - 1320px) / 2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides {
+    scroll-behavior: auto;
+  }
+}
+
+.slides figure {
+  flex: none;
+  width: min-content;
+  scroll-snap-align: start;
+}
+
+.slides img {
+  width: auto;
+  max-width: none;
+  height: var(--h);
+}
+
+.slides figcaption b {
+  font-weight: 500;
+  margin-right: 0.4em;
+}
+
+/* On a phone the strip is swiped, a computer shot is nearly as wide as the screen, and a phone
+   shot that tall would be tiny. */
+@media (max-width: 700px) {
+  .slides {
+    --h: 62vw;
+  }
+
+  .slides .phone img {
+    height: calc(var(--h) * 1.6);
+  }
+}
+
+/* On a wider screen, where the browser can tie an animation to scrolling, the screenshots stay on
+   screen while the page scrolls down, and the strip slides sideways with it. Elsewhere it stays the
+   strip above. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 701px) {
+    .gallery {
+      height: 300vh;
+      padding-block: 0;
+      view-timeline: --gallery block;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slides {
+      --h: min(65svh, 56vw);
+      width: max-content;
+      overflow: visible;
+      scroll-snap-type: none;
+      animation: slide-by linear both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 100%;
+    }
+
+    @keyframes slide-by {
+      to {
+        transform: translateX(calc(100vw - 100%));
+      }
+    }
+  }
+}
+
+/* Questions */
+
+.faq details {
+  padding: 0.6rem 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.faq details p {
+  margin: 0.7rem 0 0.2rem;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+/* Footer */
+
+footer {
+  padding-block: 2rem 3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
